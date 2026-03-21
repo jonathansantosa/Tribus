@@ -377,7 +377,8 @@ select {
 }
 
 .hero-visual {
-  position: relative;
+  display: grid;
+  gap: 1rem;
 }
 
 .hero-frame {
@@ -406,13 +407,9 @@ select {
 }
 
 .hero-badge {
-  position: absolute;
-  left: 1.35rem;
-  right: auto;
-  bottom: 1.35rem;
-  z-index: 1;
+  position: static;
   padding: 1.2rem 1.3rem;
-  width: min(24rem, calc(100% - 2.7rem));
+  width: 100%;
   border-radius: var(--radius-md);
   background: rgba(8, 16, 24, 0.84);
   border: 1px solid rgba(255, 255, 255, 0.08);
@@ -437,15 +434,17 @@ select {
 }
 
 .hero-panel {
-  position: absolute;
-  top: 1.35rem;
-  right: 1.35rem;
-  bottom: auto;
-  z-index: 1;
-  width: min(18rem, calc(100% - 2.7rem));
+  position: static;
+  width: 100%;
   padding: 1.3rem;
   border-radius: var(--radius-lg);
   backdrop-filter: blur(18px);
+}
+
+.hero-notes {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: 1rem;
 }
 
 .hero-panel ul,
@@ -798,14 +797,8 @@ select {
     grid-template-columns: 1fr;
   }
 
-  .hero-panel {
-    position: static;
-    width: auto;
-    margin-top: 1rem;
-  }
-
-  .hero-badge {
-    width: calc(100% - 2.7rem);
+  .hero-notes {
+    grid-template-columns: 1fr;
   }
 }
 
